@@ -32751,6 +32751,30 @@
                         }
                       },
                       "width": "fill_container"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "srow_motion",
+                      "ref": "c_set_row",
+                      "width": "fill_container",
+                      "descendants": {
+                        "sr_label": {
+                          "content": "动效"
+                        },
+                        "sr_help": {
+                          "enabled": false
+                        },
+                        "sr_input": {
+                          "enabled": false
+                        },
+                        "sr_check": {
+                          "enabled": true
+                        },
+                        "sr_inline": {
+                          "enabled": true,
+                          "content": "为视图、列表、面板和对话框添加动画"
+                        }
+                      }
                     }
                   ]
                 }

@@ -142,6 +142,8 @@ const zh: Record<string, string> = {
   'List only': '仅列表',
   'List and details': '列表和详情',
   'Show the graph': '显示图谱',
+  Motion: '动效',
+  'Animate views, lists, panels and dialogs': '为视图、列表、面板和对话框添加动画',
   'Choose columns': '选择列',
   'CI status': 'CI 状态',
   'Loading older commits…': '正在加载更早的提交…',

@@ -48,6 +48,8 @@ export type Settings = {
   /** '' = the system default app / git's own config. */
   tools: Tools
   notify: Notify
+  /** Animations across the app. Off stops them all, and spinners keep turning. */
+  motion: boolean
   /** History's right sidebar: the selected commit's details. */
   inspector: boolean
 }
@@ -89,6 +91,7 @@ export const DEFAULTS: Settings = {
   commit: { subjectGuide: 72, template: '', skipHooks: false },
   diffWhitespace: 'all',
   tools: { editor: '', diffTool: '', mergeTool: '' },
+  motion: true,
   inspector: true,
   notify: { enabled: true, ci: true, fetch: true, long: false, backgroundOnly: true, updates: true, sound: true },
 }
@@ -116,6 +119,9 @@ let current = load()
 const listeners = new Set<() => void>()
 
 export const getSettings = () => current
+
+/** False when Settings or the system's reduced motion turns animation off. */
+export const motionAllowed = () => current.motion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export const toggleInspector = () => updateSettings({ inspector: !current.inspector })
 
@@ -146,6 +152,7 @@ export function apply(s: Settings, patch?: Partial<Settings>) {
     else root.dataset.theme = s.theme
   }
   if (!patch || 'language' in patch) root.lang = s.language
+  if (!patch || 'motion' in patch) root.dataset.motion = s.motion ? 'on' : 'off'
   if (!patch || 'proxy' in patch) void invoke('set_network', { network: s.proxy }).catch(() => {})
   if (!patch || 'fonts' in patch) applyFonts(s.fonts)
 }

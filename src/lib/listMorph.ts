@@ -7,6 +7,8 @@
  */
 import { useLayoutEffect, useRef, useState } from 'react'
 
+import { motionAllowed } from './settings'
+
 const MIN_MS = 800
 const MAX_MS = 1500
 /** Extra milliseconds for each pixel of the longest visible path. */
@@ -57,7 +59,7 @@ export function useListMorph(box: React.RefObject<HTMLElement | null>, keys: rea
     const last = shown.current
     shown.current = { keys, rendered: rendered.current }
     const el = box.current
-    if (last.keys === keys || !el || !last.keys.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (last.keys === keys || !el || !last.keys.length || !motionAllowed()) return
     const { moved } = planMorph(last.keys, keys)
     const limit = el.clientHeight * 1.5
     const rows = [...el.querySelectorAll<HTMLElement>('[data-row]:not(.morph-ghost *)')]

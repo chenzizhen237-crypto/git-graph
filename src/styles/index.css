@@ -272,6 +272,20 @@ body[data-resizing] .panel-slide {
   }
 }
 
+/* Settings → Appearance → Motion off: everything is immediate. Spinners and the toast's time bar keep running. */
+:root[data-motion='off'] *:not([class*='spin'], [style*='toast-life']),
+:root[data-motion='off'] ::before,
+:root[data-motion='off'] ::after {
+  /* biome-ignore lint/complexity/noImportantStyles: this has to beat every animation in the app */
+  animation: none !important;
+  /* biome-ignore lint/complexity/noImportantStyles: this has to beat every transition in the app */
+  transition: none !important;
+}
+:root[data-motion='off'] body:has(.bg-scrim:not([data-leaving])) .depth-stage {
+  filter: none;
+  transform: none;
+}
+
 /* Diffs and logs: the code size from Settings → Fonts. */
 @utility text-code {
   font-size: var(--fs-code, var(--fs-sm));

@@ -337,6 +337,11 @@ function Appearance() {
           onChange={v => updateSettings({ theme: v })}
         />
       </Row>
+      <Row label={t('Motion')}>
+        <Check checked={s.motion} onChange={motion => updateSettings({ motion })}>
+          {t('Animate views, lists, panels and dialogs')}
+        </Check>
+      </Row>
       <Row label={t('Language')} help={t('Takes effect immediately.')}>
         <Select
           value={s.language}
