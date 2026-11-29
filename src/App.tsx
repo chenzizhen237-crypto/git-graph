@@ -2,7 +2,7 @@ import { invoke } from '@tauri-apps/api/core'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { open } from '@tauri-apps/plugin-dialog'
 import { Plus, X } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { Banner, type RepoSwitch, Sidebar, StatusBar, TitleBar } from './components/Chrome'
 import { CloneDialog, PublishDialog } from './components/GitHubDialogs'
@@ -98,16 +98,17 @@ export function App() {
       </>
     )
 
+  const tabBar = tabs.length > 1 ? <RepoTabStrip tabs={tabs} active={active} onSelect={setActive} onClose={closeRepo} onHome={() => setActive(null)} /> : null
+
   return (
     <div className="flex h-full flex-col bg-app">
-      {tabs.length > 1 && <RepoTabStrip tabs={tabs} active={active} onSelect={setActive} onClose={closeRepo} onHome={() => setActive(null)} />}
       <div className="relative flex min-h-0 flex-1 flex-col">
         {tabs.map(root => {
           const isActive = root === active
           return (
             <div key={root} className={cx('flex min-h-0 flex-1 flex-col', !isActive && 'hidden')}>
               <AppProvider root={root} active={isActive}>
-                <Workspace active={isActive} onOpen={openRepo} onHome={() => setActive(null)} />
+                <Workspace active={isActive} tabBar={tabBar} onOpen={openRepo} onHome={() => setActive(null)} />
               </AppProvider>
             </div>
           )
@@ -173,7 +174,7 @@ function RepoTabStrip({
   )
 }
 
-function Workspace({ active, onOpen, onHome }: { active: boolean; onOpen: (root: string, view?: View) => void; onHome: () => void }) {
+function Workspace({ active, tabBar, onOpen, onHome }: { active: boolean; tabBar?: ReactNode; onOpen: (root: string, view?: View) => void; onHome: () => void }) {
   const app = useApp()
   const { repo, view, setView, act, toast } = app
   const menu = useMenu()
@@ -339,6 +340,7 @@ function Workspace({ active, onOpen, onHome }: { active: boolean; onOpen: (root:
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-app">
       <TitleBar repos={repos} sidebar={showSidebar} onToggleSidebar={toggleSidebar} onSettings={() => setSettingsOpen(true)} />
+      {tabBar}
       <Banner />
       <div className="flex min-h-0 flex-1">
         {showSidebar && (
